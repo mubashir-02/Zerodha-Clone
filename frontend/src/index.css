@@ -15,3 +15,10 @@ code {
 .nav-link {
   margin-left: 40px;
 }
+
+.footertags 
+a {
+  display: block;
+  margin-bottom: 0px;
+  text-decoration: none;
+}
