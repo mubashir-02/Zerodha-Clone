@@ -1,5 +1,5 @@
 import React from 'react';
-
+import {Link} from "react-router-dom";
 function Navbar() {
   return (
     
@@ -22,19 +22,19 @@ function Navbar() {
             <form className="d-flex" role="search">
               <ul className="navbar-nav  mb-lg-0">
               <li className="nav-item">
-                <a className="nav-link active" aria-current="page" href="#">Signup</a>
+                <Link className="nav-link active" aria-current="page" to="/signup">Signup</Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link active" href="#">About</a>
+                <Link className="nav-link active" aria-current="page" to="/about">About</Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link active" href="#">Product</a>
+                <Link className="nav-link active" aria-current="page" to="/products">Product</Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link active" href="#">Pricing</a>
+                <Link className="nav-link active" aria-current="page" to="/pricing">Pricing</Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link active" href="#">Support</a>
+                <Link className="nav-link active" aria-current="page" to="/support">Support</Link>
               </li>
               
               
