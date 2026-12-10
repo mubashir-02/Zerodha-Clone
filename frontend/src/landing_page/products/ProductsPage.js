@@ -18,9 +18,9 @@ export default function ProductsPage() {
       />
       <RightSection/>
       <LeftSection
-        imageURL="media/images/varsity.png"
-        productName="Varsity"
-        productDescription="Learn investing and trading with our comprehensive educational platform. Get started with the basics and advance your skills with our expert-led courses."
+        imageURL="media/images/coin.png"
+        productName="Coin"
+        productDescription="Buy direct mutual funds online, commission-free, delivered directly to your Demat account. Enjoy the investment experience on your Android and IOS devices."
         tryDemo=""
         learnMore=""
         googlePlay=""
@@ -28,8 +28,8 @@ export default function ProductsPage() {
       />
       <RightSection/>
       <LeftSection
-        imageURL="media/images/kite.png"
-        productName="Kite"
+        imageURL="media/images/varsity.png"
+        productName="Varsity"
         productDescription="Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices."
         tryDemo=""
         learnMore=""
