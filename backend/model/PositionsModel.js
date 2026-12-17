@@ -1,5 +1,5 @@
 const { model } = require('mongoose');
-const {PositionSchema }= require('../schemas/PositionsSchema');
+const PositionSchema = require('../schemas/PositionSchema');
 
 
 
