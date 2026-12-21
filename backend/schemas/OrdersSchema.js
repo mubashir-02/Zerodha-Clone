@@ -1,6 +1,6 @@
 const {Schema} = require('mongoose');
 
-const  HoldingsSchema = new Schema({
+const  OrderSchema = new Schema({
     name: String,
     qty: Number,
     mode : String,
@@ -8,4 +8,4 @@ const  HoldingsSchema = new Schema({
    
 });
 
-module.exports = HoldingsSchema;
+module.exports = OrderSchema;

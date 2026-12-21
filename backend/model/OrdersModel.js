@@ -1,7 +1,5 @@
 const { model } = require('mongoose');
-const {OrderSchema }= require('../schemas/OrdersSchema');
-
-
+const OrderSchema = require('../schemas/OrdersSchema');
 
 
 
