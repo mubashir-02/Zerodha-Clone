@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useContext, useState } from "react";
 
 import axios from "axios";
 
@@ -8,22 +7,28 @@ import GeneralContext from "./GeneralContext";
 import "./BuyActionWindow.css";
 
 const BuyActionWindow = ({ uid }) => {
+  const { closeBuyWindow } = useContext(GeneralContext);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [stockQuantity, setStockQuantity] = useState(1);
   const [stockPrice, setStockPrice] = useState(0.0);
 
-  const handleBuyClick = () => {
-    axios.post(`${process.env.REACT_APP_API_URL}/newOrder`, {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "BUY",
-    });
-
-    GeneralContext.closeBuyWindow();
-  };
-
-  const handleCancelClick = () => {
-    GeneralContext.closeBuyWindow();
+  const handleBuyClick = async () => {
+    setIsSubmitting(true);
+    setError("");
+    try {
+      await axios.post(`${process.env.REACT_APP_API_URL}/newOrder`, {
+        name: uid,
+        qty: stockQuantity,
+        price: stockPrice,
+        mode: "BUY",
+      });
+    } catch {
+      setError("Could not confirm the order. Check your connection.");
+      setIsSubmitting(false);
+      return;
+    }
+    closeBuyWindow();
   };
 
   return (
@@ -36,6 +41,7 @@ const BuyActionWindow = ({ uid }) => {
               type="number"
               name="qty"
               id="qty"
+              disabled={isSubmitting}
               onChange={(e) => setStockQuantity(e.target.value)}
               value={stockQuantity}
             />
@@ -46,6 +52,7 @@ const BuyActionWindow = ({ uid }) => {
               type="number"
               name="price"
               id="price"
+              disabled={isSubmitting}
               step="0.05"
               onChange={(e) => setStockPrice(e.target.value)}
               value={stockPrice}
@@ -54,15 +61,16 @@ const BuyActionWindow = ({ uid }) => {
         </div>
       </div>
 
+      {error && <p role="alert">{error}</p>}
       <div className="buttons">
         <span>Margin required ₹140.65</span>
         <div>
-          <Link className="btn btn-blue" onClick={handleBuyClick}>
-            Buy
-          </Link>
-          <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
+          <button type="button" className="btn btn-blue" onClick={handleBuyClick} disabled={isSubmitting}>
+            {isSubmitting ? "Saving…" : "Buy"}
+          </button>
+          <button type="button" className="btn btn-grey" onClick={closeBuyWindow} disabled={isSubmitting}>
             Cancel
-          </Link>
+          </button>
         </div>
       </div>
     </div>
