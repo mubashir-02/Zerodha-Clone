@@ -192,21 +192,42 @@ app.get("/allPositions", async (req, res) => {
   res.send(allPositions);
 });
 
-app.post('/newOrder', async (req, res) => {
-    let newOrder = new OrderModel({
+app.post("/newOrder", async (req, res) => {
+  try {
+    const newOrder = new OrderModel({
       name: req.body.name,
       qty: req.body.qty,
-      price : req.body.price,
-      mode : req.body.mode,
+      price: req.body.price,
+      mode: req.body.mode,
     });
-    newOrder.save();
+    await newOrder.save();
     res.send("Order saved");
+  } catch (error) {
+    if (error instanceof mongoose.Error.ValidationError) {
+      return res.status(400).send("Invalid order details");
+    }
+    console.error("Order save failed:", error.name);
+    res.status(500).send("Could not save order");
+  }
 });
 
+async function startServer() {
+  if (!uri) {
+    console.error("MONGO_URL is required to start the server.");
+    process.exitCode = 1;
+    return;
+  }
 
+  try {
+    await mongoose.connect(uri);
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.name);
+    process.exitCode = 1;
+    return;
+  }
 
-app.listen(PORT, () => {
-  console.log("App started");
-  mongoose.connect(uri);
   console.log("MongoDB connected");
-});
+  app.listen(PORT, () => console.log("App started"));
+}
+
+startServer();
